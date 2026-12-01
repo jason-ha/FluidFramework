@@ -3,9 +3,6 @@
  * Licensed under the MIT License.
  */
 
-// For the time being, if exports are changed, additional files under entrypoints need updated.
-// Run `pnpm generate:entrypoint-sources` to update them.
-
 export {
 	ValueSchema,
 	type Revertible,
