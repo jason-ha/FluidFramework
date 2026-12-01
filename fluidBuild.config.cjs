@@ -137,6 +137,9 @@ module.exports = {
 		"place:cjs:package-stub": [], // no cross-package deps needed (without definition default is [^*])
 		"build:cjs": ["^build:package:cjs", "build:genver"],
 		"build:esm": ["^build:package:esm", "build:genver"],
+		"build:esm:main": ["^build:package:esm", "build:genver"],
+		"generate:entrypoint-sources": ["build:esm:main"],
+		"build:esm:entrypoints": ["generate:entrypoint-sources"],
 		"build:esnext": ["^build:esnext", "^api-extractor:esnext", "build:genver"],
 		"build:entrypoints:esm": ["build:esm"],
 		// Aliases to depend on complete package (or ESM/CJS specific side) implementation.

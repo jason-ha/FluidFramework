@@ -13,42 +13,15 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
-		".": {
-			"types": "./lib/public.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./legacy": {
-			"types": "./lib/legacy.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./legacy/alpha": {
-			"types": "./lib/legacyAlpha.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./internal": {
-			"types": "./lib/index.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./internal/test/containerRuntime": {
-			"types": "./lib/containerRuntime.d.ts",
-			"default": "./lib/containerRuntime.js"
-		},
-		"./internal/test/deltaScheduler": {
-			"types": "./lib/deltaScheduler.d.ts",
-			"default": "./lib/deltaScheduler.js"
-		},
-		"./internal/test/blobManager": {
-			"types": "./lib/blobManager/index.d.ts",
-			"default": "./lib/blobManager/index.js"
-		},
-		"./internal/test/summary": {
-			"types": "./lib/summary/index.d.ts",
-			"default": "./lib/summary/index.js"
-		},
-		"./internal/test/gc": {
-			"types": "./lib/gc/index.d.ts",
-			"default": "./lib/gc/index.js"
-		}
+		".": "./lib/entrypoints/public.js",
+		"./legacy": "./lib/entrypoints/legacy.js",
+		"./legacy/alpha": "./lib/entrypoints/legacy.alpha.js",
+		"./internal": "./lib/entrypoints/internal.js",
+		"./internal/test/containerRuntime": "./lib/containerRuntime.js",
+		"./internal/test/deltaScheduler": "./lib/deltaScheduler.js",
+		"./internal/test/blobManager": "./lib/blobManager/index.js",
+		"./internal/test/summary": "./lib/summary/index.js",
+		"./internal/test/gc": "./lib/gc/index.js"
 	},
 	"scripts": {
 		"bench": "cross-env FLUID_TEST_PERF_MODE=1 mocha --parentProcess",
@@ -60,9 +33,9 @@
 		"build:commonjs": "fluid-build . --task commonjs",
 		"build:compile": "fluid-build . --task compile",
 		"build:docs": "api-extractor run --local --config api-extractor/api-extractor-model.json",
-		"build:entrypoints": "fluid-build . --task build:entrypoints",
-		"build:entrypoints:esm": "flub generate entrypoints --outFileLegacyBeta legacy --outFileLegacyAlpha legacyAlpha --outDir ./lib",
-		"build:esm": "tsc --project ./tsconfig.json",
+		"build:esm": "npm run build:esm:main && npm run generate:entrypoint-sources && npm run build:esm:entrypoints",
+		"build:esm:entrypoints": "tsc --project ./tsconfig.entrypoints.json",
+		"build:esm:main": "tsc --project ./tsconfig.json",
 		"build:genver": "gen-version",
 		"build:test": "concurrently npm:build:test:esm npm:build:test:cjs",
 		"build:test:cjs": "fluid-tsc commonjs --project ./src/test/tsconfig.cjs.json",
@@ -87,6 +60,7 @@
 		"eval:lint": "node ./evals/run.mjs lint --strict",
 		"format": "npm run format:biome",
 		"format:biome": "biome check . --write",
+		"generate:entrypoint-sources": "flub generate entrypointSources",
 		"lint": "fluid-build . --task lint",
 		"lint:fix": "fluid-build . --task eslint:fix --task format",
 		"pack:tests": "tar -cf ./container-runtime.test-files.tar ./src/test ./dist/test ./lib/test",

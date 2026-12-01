@@ -9,6 +9,9 @@ import { strict } from "@fluidframework/eslint-config-fluid/flat.mts";
 const config: Linter.Config[] = [
 	...strict,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		rules: {
 			"@typescript-eslint/consistent-indexed-object-style": "off",
 			"@typescript-eslint/unbound-method": "off",

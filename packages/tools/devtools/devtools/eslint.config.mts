@@ -9,6 +9,9 @@ import { strict } from "@fluidframework/eslint-config-fluid/flat.mts";
 const config: Linter.Config[] = [
 	...strict,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		rules: {
 			"unicorn/no-nested-ternary": "off",
 			"@typescript-eslint/no-namespace": "off",

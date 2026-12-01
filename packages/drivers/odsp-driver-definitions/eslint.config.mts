@@ -9,6 +9,9 @@ import { recommended } from "@fluidframework/eslint-config-fluid/flat.mts";
 const config: Linter.Config[] = [
 	...recommended,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		rules: {
 			"@rushstack/no-new-null": "off",
 			"@typescript-eslint/no-explicit-any": "off",
