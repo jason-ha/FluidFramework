@@ -9,6 +9,9 @@ import { strict } from "@fluidframework/eslint-config-fluid/flat.mts";
 const config: Linter.Config[] = [
 	...strict,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		rules: {
 			"@typescript-eslint/no-use-before-define": "off",
 			"@typescript-eslint/strict-boolean-expressions": "off",

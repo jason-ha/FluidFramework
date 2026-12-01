@@ -13,18 +13,9 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
-		".": {
-			"types": "./lib/public.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./legacy": {
-			"types": "./lib/legacy.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./internal": {
-			"types": "./lib/index.d.ts",
-			"default": "./lib/index.js"
-		}
+		".": "./lib/entrypoints/public.js",
+		"./legacy": "./lib/entrypoints/legacy.js",
+		"./internal": "./lib/entrypoints/internal.js"
 	},
 	"scripts": {
 		"build": "fluid-build . --task build",
@@ -35,9 +26,9 @@
 		"build:commonjs": "fluid-build . --task commonjs",
 		"build:compile": "fluid-build . --task compile",
 		"build:docs": "api-extractor run --local --config api-extractor/api-extractor-model.json",
-		"build:entrypoints": "fluid-build . --task build:entrypoints",
-		"build:entrypoints:esm": "flub generate entrypoints --outFileLegacyBeta legacy --outDir ./lib",
-		"build:esm": "tsc --project ./tsconfig.json",
+		"build:esm": "npm run build:esm:main && npm run generate:entrypoint-sources && npm run build:esm:entrypoints",
+		"build:esm:entrypoints": "tsc --project ./tsconfig.entrypoints.json",
+		"build:esm:main": "tsc --project ./tsconfig.json",
 		"build:genver": "gen-version",
 		"build:test": "concurrently npm:build:test:esm npm:build:test:cjs",
 		"build:test:cjs": "fluid-tsc commonjs --project ./src/test/tsconfig.cjs.json",
@@ -58,6 +49,7 @@
 		"eslint:fix": "eslint --quiet --format stylish src --fix --fix-type problem,suggestion,layout",
 		"format": "npm run format:biome",
 		"format:biome": "biome check . --write",
+		"generate:entrypoint-sources": "flub generate entrypointSources",
 		"lint": "fluid-build . --task lint",
 		"lint:fix": "fluid-build . --task eslint:fix --task format",
 		"test": "npm run test:mocha",

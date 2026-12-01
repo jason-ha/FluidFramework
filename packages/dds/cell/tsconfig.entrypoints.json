@@ -1,0 +1,10 @@
+{
+	"extends": "./tsconfig.json",
+	"include": ["src/entrypoints/**/*"],
+	"exclude": [],
+	"references": [
+		{
+			"path": "./tsconfig.json",
+		},
+	],
+}

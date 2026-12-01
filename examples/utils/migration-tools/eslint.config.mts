@@ -11,6 +11,9 @@ const config: Linter.Config[] = [
 	...recommended,
 	...sharedConfig,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		rules: {
 			"import-x/no-internal-modules": [
 				"error",

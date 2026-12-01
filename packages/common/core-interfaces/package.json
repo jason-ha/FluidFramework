@@ -13,22 +13,10 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
-		".": {
-			"types": "./lib/public.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./legacy": {
-			"types": "./lib/legacy.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./legacy/alpha": {
-			"types": "./lib/legacy.alpha.d.ts",
-			"default": "./lib/index.js"
-		},
-		"./internal": {
-			"types": "./lib/internal.d.ts",
-			"default": "./lib/internal.js"
-		},
+		".": "./lib/entrypoints/public.js",
+		"./legacy": "./lib/entrypoints/legacy.js",
+		"./legacy/alpha": "./lib/entrypoints/legacy.alpha.js",
+		"./internal": "./lib/internal.js",
 		"./internal/exposedUtilityTypes": "./lib/exposedUtilityTypes.js"
 	},
 	"scripts": {
@@ -40,9 +28,9 @@
 		"build:commonjs": "fluid-build . --task commonjs",
 		"build:compile": "fluid-build . --task compile",
 		"build:docs": "api-extractor run --local --config api-extractor/api-extractor-model.json",
-		"build:entrypoints": "fluid-build . --task build:entrypoints",
-		"build:entrypoints:esm": "flub generate entrypoints --outFileLegacyBeta legacy --outFileLegacyAlpha legacy.alpha --outDir ./lib",
-		"build:esm": "tsc --project ./tsconfig.json",
+		"build:esm": "npm run build:esm:main && npm run generate:entrypoint-sources && npm run build:esm:entrypoints",
+		"build:esm:entrypoints": "tsc --project ./tsconfig.entrypoints.json",
+		"build:esm:main": "tsc --project ./tsconfig.json",
 		"build:test": "npm run build:test:esm && npm run build:test:cjs && npm run build:test:esm:no-exactOptionalPropertyTypes",
 		"build:test:cjs": "fluid-tsc commonjs --project ./src/test/tsconfig.cjs.json",
 		"build:test:esm": "tsc --project ./src/test/tsconfig.json",
@@ -66,6 +54,7 @@
 		"eslint:fix": "eslint --quiet --format stylish src --fix --fix-type problem,suggestion,layout",
 		"format": "npm run format:biome",
 		"format:biome": "biome check . --write",
+		"generate:entrypoint-sources": "flub generate entrypointSources",
 		"lint": "fluid-build . --task lint",
 		"lint:fix": "fluid-build . --task eslint:fix --task format",
 		"place:cjs:package-stub": "copyfiles -f ./src/cjs/package.json ./dist",

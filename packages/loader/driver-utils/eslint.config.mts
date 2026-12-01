@@ -9,6 +9,9 @@ import { recommended } from "@fluidframework/eslint-config-fluid/flat.mts";
 const config: Linter.Config[] = [
 	...recommended,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		rules: {
 			"import-x/no-nodejs-modules": ["error"],
 			"@fluid-internal/fluid/no-unchecked-record-access": "warn",

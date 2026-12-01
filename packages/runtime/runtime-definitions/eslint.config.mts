@@ -8,6 +8,9 @@ import { recommended } from "@fluidframework/eslint-config-fluid/flat.mts";
 
 const config: Linter.Config[] = [
 	...recommended,
+	{
+		ignores: ["./src/entrypoints/**"],
+	},
 	// Migrated from .eslintignore
 	{
 		ignores: ["test-d"],

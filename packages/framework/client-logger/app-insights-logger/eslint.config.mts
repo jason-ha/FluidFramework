@@ -9,6 +9,9 @@ import { strict } from "@fluidframework/eslint-config-fluid/flat.mts";
 const config: Linter.Config[] = [
 	...strict,
 	{
+		ignores: ["./src/entrypoints/**"],
+	},
+	{
 		files: ["src/test/**/*.spec.ts"],
 		rules: {
 			// Allow named functions in mocha hooks (before, beforeEach, etc.) so that
