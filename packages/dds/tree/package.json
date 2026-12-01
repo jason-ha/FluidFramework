@@ -13,31 +13,13 @@
 	"sideEffects": false,
 	"type": "module",
 	"exports": {
-		".": {
-			"types": "./lib/entrypoints/public.d.ts",
-			"default": "./lib/entrypoints/public.js"
-		},
-		"./alpha": {
-			"types": "./lib/entrypoints/alpha.d.ts",
-			"default": "./lib/entrypoints/alpha.js"
-		},
-		"./beta": {
-			"types": "./lib/entrypoints/beta.d.ts",
-			"default": "./lib/entrypoints/beta.js"
-		},
-		"./internal": {
-			"types": "./lib/entrypoints/internal.d.ts",
-			"default": "./lib/entrypoints/internal.js"
-		},
-		"./legacy": {
-			"types": "./lib/entrypoints/legacy.d.ts",
-			"default": "./lib/entrypoints/legacy.js"
-		},
+		".": "./lib/entrypoints/public.js",
+		"./alpha": "./lib/entrypoints/alpha.js",
+		"./beta": "./lib/entrypoints/beta.js",
+		"./internal": "./lib/entrypoints/internal.js",
+		"./legacy": "./lib/entrypoints/legacy.js",
 		"./internal/test": {
-			"allow-ff-test-exports": {
-				"types": "./lib/test/testExports.d.ts",
-				"default": "./lib/test/testExports.js"
-			}
+			"allow-ff-test-exports": "./lib/test/testExports.js"
 		}
 	},
 	"scripts": {
@@ -52,7 +34,9 @@
 		"build:commonjs": "fluid-build . --task commonjs",
 		"build:compile": "fluid-build . --task compile",
 		"build:docs": "api-extractor run --local --config api-extractor/api-extractor-model.json",
-		"build:esm": "tsc --project ./tsconfig.json",
+		"build:esm": "npm run build:esm:main && npm run generate:entrypoint-sources && npm run build:esm:entrypoints",
+		"build:esm:entrypoints": "tsc --project ./tsconfig.entrypoints.json",
+		"build:esm:main": "tsc --project ./tsconfig.json",
 		"build:genver": "gen-version",
 		"build:test": "npm run build:test:esm",
 		"build:test:esm": "tsc --project ./src/test/tsconfig.json",
@@ -76,7 +60,7 @@
 		"eslint:fix": "eslint --quiet --format stylish src --concurrency auto --fix --fix-type problem,suggestion,layout",
 		"format": "npm run format:biome",
 		"format:biome": "biome check . --write",
-		"generate:entrypoint-sources": "scripts/generate-entrypoint-sources.sh",
+		"generate:entrypoint-sources": "flub generate entrypointSources",
 		"lint": "fluid-build . --task lint",
 		"lint:fix": "fluid-build . --task eslint:fix --task format",
 		"pack:tests": "tar -cf ./tree.test-files.tar ./src/test ./lib/test",
